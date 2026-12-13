@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "id": "gonzidesing.phone-mic",
+  "name": "Phone Mic",
+  "version": "1.0.0",
+  "author": "gonzidesing",
+  "description": "Use an Android phone as a PipeWire microphone via scrcpy",
+  "kinds": ["bar-widget"],
+  "entryPoints": { "barWidget": "BarWidget.qml" },
+  "barWidget": {
+    "displayName": "Phone Mic",
+    "description": "Toggle Android phone microphone via scrcpy",
+    "category": "Audio",
+    "allowMultiple": false,
+    "defaultSection": "right"
+  }
+}

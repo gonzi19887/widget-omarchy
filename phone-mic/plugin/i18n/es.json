@@ -1,0 +1,18 @@
+{
+  "title": "Phone Mic",
+  "status.active": "Activo",
+  "status.stopped": "Detenido",
+  "status.busy": "Procesando...",
+  "tooltip.active": "Phone Mic: Activo (%1)",
+  "tooltip.activeNoDevice": "Phone Mic: Activo",
+  "tooltip.stopped": "Phone Mic: Detenido",
+  "tooltip.stoppedWifi": "Phone Mic: Detenido (Wi-Fi: %1)",
+  "label.device": "Dispositivo: %1",
+  "label.savedWifi": "Wi-Fi guardado: %1",
+  "label.noDevice": "Sin dispositivo configurado",
+  "action.start": "Iniciar",
+  "action.stop": "Detener",
+  "action.wifi": "Configurar Wi-Fi (USB)",
+  "action.refresh": "Actualizar",
+  "message.actionFailed": "Error al ejecutar el comando (código %1)"
+}

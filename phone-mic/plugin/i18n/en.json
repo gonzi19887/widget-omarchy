@@ -1,0 +1,18 @@
+{
+  "title": "Phone Mic",
+  "status.active": "Active",
+  "status.stopped": "Stopped",
+  "status.busy": "Working...",
+  "tooltip.active": "Phone Mic: Active (%1)",
+  "tooltip.activeNoDevice": "Phone Mic: Active",
+  "tooltip.stopped": "Phone Mic: Stopped",
+  "tooltip.stoppedWifi": "Phone Mic: Stopped (Wi-Fi: %1)",
+  "label.device": "Device: %1",
+  "label.savedWifi": "Saved Wi-Fi: %1",
+  "label.noDevice": "No device configured",
+  "action.start": "Start",
+  "action.stop": "Stop",
+  "action.wifi": "Setup Wi-Fi (USB)",
+  "action.refresh": "Refresh",
+  "message.actionFailed": "Command failed (exit %1)"
+}

@@ -7,6 +7,7 @@ A collection of custom bar widgets and companion services for the [Omarchy](http
 | Widget | Description | Directory |
 | --- | --- | --- |
 | **WhatsApp** | Bar unread counter and interactive chat panel backed by a local WhatsApp Web daemon | [`whatsapp/`](whatsapp/) |
+| **Phone Mic** | Use an Android phone as a PipeWire virtual microphone over USB or Wi-Fi via `scrcpy` | [`phone-mic/`](phone-mic/) |
 
 ## Quick Install
 
@@ -15,7 +16,12 @@ Clone the repository and run the installer for the widget you want:
 ```bash
 git clone https://github.com/gonzi19887/widget-omarchy.git
 cd widget-omarchy
+
+# Install WhatsApp widget
 ./whatsapp/install.sh
+
+# Install Phone Mic widget
+./phone-mic/install.sh
 ```
 
 See each widget's `README.md` for prerequisites, options, and uninstallation instructions.
