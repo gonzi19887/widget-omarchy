@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "id": "gonzidesing.whatsapp",
+  "name": "WhatsApp",
+  "version": "1.0.0",
+  "author": "gonzidesing",
+  "description": "WhatsApp unread counter and interactive chat panel",
+  "kinds": [
+    "bar-widget"
+  ],
+  "entryPoints": {
+    "barWidget": "BarWidget.qml"
+  },
+  "barWidget": {
+    "displayName": "WhatsApp",
+    "description": "WhatsApp unread counter and interactive chat panel",
+    "category": "Communication",
+    "aliases": [
+      "whatsapp",
+      "chat",
+      "messages"
+    ],
+    "allowMultiple": false,
+    "defaultSection": "right"
+  }
+}
