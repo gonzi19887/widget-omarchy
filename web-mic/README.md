@@ -9,7 +9,8 @@ Use any Android or iPhone browser as a Linux PipeWire virtual microphone directl
 - **Zero Developer Options or USB cables:** No ADB, no USB debugging, no pairing codes.
 - **QR code right in the bar popup:** Click the bar icon to start a session and display a scannable QR code immediately.
 - **Local HTTPS + per-session token:** Automatically generates a self-signed TLS certificate for your LAN IP (required by mobile browsers for microphone access) and protects every session with a fresh 128-bit random token.
-- **Isolated PipeWire virtual microphone (`Phone_Web_Mic`):** Creates a dedicated virtual audio source, routes browser audio exclusively into it (zero speaker echo/loopback), sets it as the default input while active, and restores your previous microphone on stop.
+- **Isolated PipeWire virtual microphone (`Phone_Web_Mic`):** Creates a dedicated virtual audio source, routes browser audio exclusively into it (`node.autoconnect=false` + `pw-link`, zero speaker echo), sets it as the default input while active, and restores your previous microphone on stop.
+- **AMOLED Dim Screen & Wake Lock:** Keeps the phone browser awake while streaming (`navigator.wakeLock`) and includes a pure-black `#000000` Dim Screen overlay so OLED screens consume minimal battery without suspending audio.
 - **Bilingual UI:** Supports English and Spanish (`i18n/en.json`, `i18n/es.json`).
 
 ## Prerequisites
@@ -65,7 +66,8 @@ To also delete the generated TLS certificate, QR image, and state in `~/.local/s
 
 1. **Click the Web Mic icon** in your Omarchy bar and start a session (the popup displays a QR code and local HTTPS URL).
 2. **Scan the QR code** with your Android or iPhone camera (both devices must be on the same Wi-Fi network).
-3. **Accept the local self-signed HTTPS warning once**, allow microphone permission, and tap **Start** to stream audio to Linux.
+3. **Accept the local self-signed HTTPS warning once**, allow microphone permission, and tap **Start Mic** to stream audio to Linux.
+4. *(Optional)* Tap **Dim Screen (AMOLED)** to turn the screen pure black while keeping Wake Lock active so your phone does not pause audio. Tap anywhere to wake the UI.
 
 When you stop the session from the bar popup (or close the phone tab), Web Mic cleans up the virtual source and restores your previous default microphone.
 
@@ -111,8 +113,11 @@ When you stop the session from the bar popup (or close the phone tab), Web Mic c
 ### Browser shows a certificate warning ("Your connection is not private")
 Mobile browsers require HTTPS (`secure context`) to expose `navigator.mediaDevices.getUserMedia()`. Because the server runs on a private LAN IP without a public domain, it generates a local self-signed certificate. Tap **Advanced → Proceed** (Chrome/Android) or **Show Details → Visit this website** (Safari/iOS) once per LAN IP.
 
+### Audio pauses when locking the phone screen
+Android and iOS suspend browser tabs (`AudioContext` + WebSocket) when the device is locked. Instead of pressing the physical power button, tap **Dim Screen (AMOLED)** in the Web Mic page: it keeps the Screen Wake Lock active while showing a pure-black overlay to save battery.
+
 ### Verify the PipeWire virtual microphone
-While a session is active, confirm `web_mic.monitor` (`Phone_Web_Mic`) is created and selected as your default input:
+While a session is active, confirm `web_mic` (`Phone_Web_Mic`) is created and selected as your default input:
 
 ```bash
 pactl get-default-source
