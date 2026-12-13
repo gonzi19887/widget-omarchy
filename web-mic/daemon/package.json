@@ -1,0 +1,11 @@
+{
+  "name": "gonzidesing-web-mic",
+  "version": "1.0.0",
+  "description": "Local HTTPS + WebSocket browser-to-PipeWire virtual microphone daemon",
+  "type": "module",
+  "main": "index.js",
+  "private": true,
+  "dependencies": {
+    "ws": "^8.18.0"
+  }
+}

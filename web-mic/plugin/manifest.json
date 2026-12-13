@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "id": "gonzidesing.web-mic",
+  "name": "Web Mic",
+  "version": "1.0.0",
+  "author": "gonzidesing",
+  "description": "Use any phone browser as a PipeWire microphone via QR code (no apps or USB debugging)",
+  "kinds": ["bar-widget"],
+  "entryPoints": { "barWidget": "BarWidget.qml" },
+  "barWidget": {
+    "displayName": "Web Mic",
+    "description": "Browser-based phone microphone via QR code",
+    "category": "Audio",
+    "allowMultiple": false,
+    "defaultSection": "right"
+  }
+}
