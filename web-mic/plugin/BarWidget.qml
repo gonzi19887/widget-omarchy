@@ -69,7 +69,7 @@ BarWidget {
     var parsedPort = Number(data.port)
     root.port = (isFinite(parsedPort) && parsedPort >= 0 && parsedPort <= 65535) ? Math.floor(parsedPort) : 0
     root.qrPath = typeof data.qrPath === "string" ? data.qrPath.slice(0, 512) : ""
-    var parsedTs = Number(data.qrUpdatedAt)
+    var parsedTs = typeof data.qrUpdatedAt === "number" ? data.qrUpdatedAt : Date.parse(String(data.qrUpdatedAt || ""))
     root.qrUpdatedAt = (isFinite(parsedTs) && parsedTs >= 0) ? Math.floor(parsedTs) : 0
     root.clientIp = typeof data.clientIp === "string" ? data.clientIp.slice(0, 128) : ""
     root.daemonOffline = false

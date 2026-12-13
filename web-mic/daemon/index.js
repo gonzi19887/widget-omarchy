@@ -162,7 +162,7 @@ async function generateQr(url) {
   await ensureDirs();
   await execFile("qrencode", ["-s", "8", "-m", "2", "-o", QR_PATH, url]);
   await fsp.chmod(QR_PATH, 0o600);
-  state.qrUpdatedAt = new Date().toISOString();
+  state.qrUpdatedAt = Date.now();
 }
 
 function constantTimeTokenMatch(provided, expected) {
