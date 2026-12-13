@@ -514,9 +514,43 @@ function getMobileHtml() {
       word-break: break-word;
     }
     .err-box.visible { display: block; }
+    .btn-secondary {
+      width: 100%;
+      margin-top: 10px;
+      padding: 12px 16px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.04);
+      color: var(--muted);
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .btn-secondary:disabled { opacity: 0.4; cursor: default; }
+    .dim-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      background: #000000;
+      color: #2b2b2b;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      gap: 8px;
+      text-align: center;
+      font-size: 0.85rem;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+    .dim-overlay.visible { display: flex; }
   </style>
 </head>
 <body>
+  <div id="dimOverlay" class="dim-overlay" role="button" tabindex="0">
+    <div>Mic active</div>
+    <div>Tap anywhere to wake screen</div>
+  </div>
   <main class="card">
     <div class="header">
       <h1>Omarchy Web Mic</h1>
@@ -537,11 +571,12 @@ function getMobileHtml() {
     </div>
 
     <button id="toggleBtn" class="btn" type="button">Start Mic</button>
+    <button id="dimBtn" class="btn-secondary" type="button" disabled>Dim Screen (AMOLED)</button>
     <div id="errBox" class="err-box"></div>
 
     <p class="hint">
       Noise suppression &amp; echo cancellation enabled.<br />
-      Keep this screen open while talking.
+      Use Dim Screen to save battery without pausing audio.
     </p>
   </main>
 
@@ -556,6 +591,8 @@ function getMobileHtml() {
       const meterFillEl = document.getElementById("meterFill");
       const rateInfoEl = document.getElementById("rateInfo");
       const toggleBtn = document.getElementById("toggleBtn");
+      const dimBtn = document.getElementById("dimBtn");
+      const dimOverlay = document.getElementById("dimOverlay");
       const errBox = document.getElementById("errBox");
 
       let running = false;
@@ -845,6 +882,8 @@ function getMobileHtml() {
         }
 
         releaseWakeLock();
+        dimOverlay.classList.remove("visible");
+        dimBtn.disabled = true;
         meterFillEl.style.width = "0%";
         setButton(false);
 
@@ -857,11 +896,32 @@ function getMobileHtml() {
         }
       }
 
+      dimBtn.addEventListener("click", () => {
+        if (!running) return;
+        dimOverlay.classList.add("visible");
+        requestWakeLock();
+      });
+
+      dimOverlay.addEventListener("click", () => {
+        dimOverlay.classList.remove("visible");
+      });
+
+      document.addEventListener("visibilitychange", () => {
+        if (document.visibilityState === "visible" && running) {
+          requestWakeLock();
+          if (audioCtx && audioCtx.state === "suspended") {
+            audioCtx.resume().catch(() => {});
+          }
+        }
+      });
+
       toggleBtn.addEventListener("click", () => {
         if (running) {
           stopMic("");
         } else {
-          startMic();
+          startMic().then(() => {
+            if (running) dimBtn.disabled = false;
+          });
         }
       });
 
